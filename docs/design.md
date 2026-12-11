@@ -2,7 +2,7 @@
 
 ## Architecture
 
-The application uses a modular structure that separates the user interface from the voiceover generation engine.
+The application uses a modular structure that separates the user interface from the voiceover generation engine. The architecture follows a C4-inspired approach to represent system components, boundaries, dependencies and relationships.
 
 ## Components
 
@@ -21,10 +21,10 @@ The application uses a modular structure that separates the user interface from 
 
 ## Design Diagrams
 
-- System architecture diagram
-- UML class diagram
-- Activity diagram
-- User interface wireframe
+- System architecture diagram [DONE]
+- UML class diagram []
+- Activity diagram []
+- User interface wireframe []
 
 ## Design Decisions
 

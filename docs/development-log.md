@@ -33,6 +33,21 @@
 - Verified staged files.
 - Committed and pushed the first working implementation and its audio result to GitHub.
 
+### Documentation
+
+- Created the development log and environment setup guide.
+- Defined functional and non-functional requirements.
+- Documented the proposed system design.
+- Established a directory for design diagrams.
+
+### System Architecture
+
+- Learned about the C4 architectural model.
+- Designed the component architecture using Draw.io.
+- Identified system boundaries, components, dependencies and relationships.
+- Learned how Kokoro, PyTorch, NumPy and Gradio work together.
+- Saved the editable architecture diagram and exported it as SVG.
+
 ### Next Step
 
-Build the application interface.
+Design the UML class diagram.

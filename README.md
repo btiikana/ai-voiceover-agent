@@ -15,6 +15,6 @@ I wanted to see if I could create my own AI voiceover tool without having to pay
 - Preview and export audio.
 - Test the quality and reliability of free AI models.
 
-  ## Status
+## Status
 
-  Under development.
+Under development.

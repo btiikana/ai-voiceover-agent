@@ -1,27 +1,30 @@
 # AI Voiceover Agent
 
-A personal software development project exploring local text-to-speech generation using Python and Kokoro-82M.
+A local text-to-speech application built with Python and Kokoro-82M.
 
 ## Overview
 
-The goal is to develop a voiceover application that generates narration locally without relying on paid API services or subscriptions.
+This project explores developing a voiceover application that generates narration locally without relying on paid APIs or subscriptions.
 
-The project currently includes a working text-to-speech prototype, audio export, and supporting technical documentation.
+The current implementation is a working Python prototype that generates speech from text and exports the resulting audio as a WAV file.
 
 ## Implementation
 
-The current prototype uses:
+The prototype uses:
 
 - **Python** for application logic.
 - **Kokoro-82M** for text-to-speech generation.
-- **PyTorch** for CPU-based model execution.
-- **SoundFile** for exporting WAV audio.
+- **PyTorch** for CPU-based model inference.
+- **NumPy** for audio data processing.
+- **SoundFile** for WAV export.
 
-The `VoiceoverGenerator` class handles model initialization, audio generation, and file output.
+The `VoiceoverGenerator` class handles pipeline initialization, audio generation, and file output.
+
+The current implementation also supports specifying a voice and adjusting narration speed through Python parameters.
 
 ## Running the Prototype
 
-The current development environment uses Python 3.12 and requires the necessary dependencies, including Kokoro, PyTorch, NumPy, SoundFile, and eSpeak NG.
+The development environment uses Python 3.12, with Kokoro, PyTorch, NumPy, SoundFile, and eSpeak NG installed.
 
 After configuring the environment, run:
 
@@ -29,20 +32,22 @@ After configuring the environment, run:
 python test_voiceover.py
 ```
 
-The script generates `test_voiceover.wav` using a predefined text sample.
+This executes the predefined text-to-speech example and saves the generated audio to `test_voiceover.wav`.
 
-A generated audio sample is also included in the repository.
+The repository also includes an example WAV output.
 
 ## Development Status
 
 **Under development**
 
-The initial text-to-speech implementation has been tested successfully.
+The Python text-to-speech prototype has been implemented and tested successfully.
 
-Planned application features include voice selection, adjustable narration speed, audio preview, and a user interface for generating and exporting voiceovers.
+The current script supports voice and speed configuration through code. A graphical interface for entering text, selecting voices, adjusting speed, previewing audio, and exporting generated files remains planned.
+
+C++/Python interoperability and inference optimization are being investigated separately in experimental development branches. These experiments are not yet part of the main implementation.
 
 ## Documentation
 
-The `docs/` directory contains supporting project documentation covering system design, development decisions, and setup information.
+The `docs/` directory contains supporting materials covering project design, development decisions, environment setup, and implementation progress.
 
-This repository documents the development process as the application progresses.
+The repository documents the engineering process as the application develops.

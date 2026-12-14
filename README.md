@@ -1,20 +1,48 @@
 # AI Voiceover Agent
 
+A personal software development project exploring local text-to-speech generation using Python and Kokoro-82M.
+
 ## Overview
 
-A personal side project to build and test an AI-powered voiceover application that runs locally.
+The goal is to develop a voiceover application that generates narration locally without relying on paid API services or subscriptions.
 
-## Motivation
+The project currently includes a working text-to-speech prototype, audio export, and supporting technical documentation.
 
-I wanted to see if I could create my own AI voiceover tool without having to pay for subscriptions or API services.
+## Implementation
 
-## Objectives
+The current prototype uses:
 
-- Generate voiceovers locally.
-- Select different voices and adjust narration speed.
-- Preview and export audio.
-- Test the quality and reliability of free AI models.
+- **Python** for application logic.
+- **Kokoro-82M** for text-to-speech generation.
+- **PyTorch** for CPU-based model execution.
+- **SoundFile** for exporting WAV audio.
 
-## Status
+The `VoiceoverGenerator` class handles model initialization, audio generation, and file output.
 
-Under development.
+## Running the Prototype
+
+The current development environment uses Python 3.12 and requires the necessary dependencies, including Kokoro, PyTorch, NumPy, SoundFile, and eSpeak NG.
+
+After configuring the environment, run:
+
+```bash
+python test_voiceover.py
+```
+
+The script generates `test_voiceover.wav` using a predefined text sample.
+
+A generated audio sample is also included in the repository.
+
+## Development Status
+
+**Under development**
+
+The initial text-to-speech implementation has been tested successfully.
+
+Planned application features include voice selection, adjustable narration speed, audio preview, and a user interface for generating and exporting voiceovers.
+
+## Documentation
+
+The `docs/` directory contains supporting project documentation covering system design, development decisions, and setup information.
+
+This repository documents the development process as the application progresses.

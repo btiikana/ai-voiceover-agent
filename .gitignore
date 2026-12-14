@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated experimental audio
+/test_voiceover_cpp.wav
+/test_voiceover_cpp_seeded.wav
+/test_voiceover_python_1.wav
+/test_voiceover_seeded.wav

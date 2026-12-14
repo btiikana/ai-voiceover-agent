@@ -1,0 +1,4 @@
+Experiment,Seed,SampleRate,SampleCount,Duration,Identical,MaxDifference,MeanAbsoluteDifference,RMSE,DifferentSamples
+Python vs Cpp,Uncontrolled,24000,86400,3.6,False,0.106048583984375,0.00209742510760272,0.004354498183307365,66723
+Python vs Python,Uncontrolled,24000,86400,3.6,False,0.09521484375,0.002108295581958912,0.004673980209589988,66825
+Python vs Cpp,42,24000,86400,3.6,True,0.0,0.0,0.0,0

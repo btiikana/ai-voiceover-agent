@@ -5,9 +5,10 @@
 
 namespace py = pybind11;
 
-int wmain(int argc, wchar_t* argv[]) {
+// -->>> Linux-compatible entry point
+int main(int argc, char* argv[]) {
     if (argc < 2 || argc > 4) {
-        std::cerr << "Usage: cpp_interop.exe "
+        std::cerr << "Usage: cpp_interop "
                   << "<python_executable> [output_file] [seed]\n";
         return 1;
     }
@@ -16,7 +17,8 @@ int wmain(int argc, wchar_t* argv[]) {
     PyConfig_InitPythonConfig(&config);
     config.parse_argv = 0;
 
-    PyStatus status = PyConfig_SetString(
+    // -->>> Accept narrow character strings
+    PyStatus status = PyConfig_SetBytesString(
         &config,
         &config.executable,
         argv[1]
@@ -49,16 +51,16 @@ int wmain(int argc, wchar_t* argv[]) {
 
             double speed = 1.0;
 
-            // -->>> Configure output filename
-            std::wstring outputFile = L"test_voiceover_cpp.wav";
+            // -->>> Use std::string
+            std::string outputFile = "test_voiceover_cpp.wav";
 
             if (argc >= 3) {
                 outputFile = argv[2];
             }
 
-            // -->>> Configure optional random seed
             if (argc == 4) {
-                std::wstring seedArgument = argv[3];
+                // -->>> Use std::string
+                std::string seedArgument = argv[3];
                 size_t position = 0;
 
                 int seed = std::stoi(seedArgument, &position);
@@ -74,9 +76,8 @@ int wmain(int argc, wchar_t* argv[]) {
                 text, voice, speed
             );
 
-            // -->>> Save using configurable filename
             generator.attr("save")(
-                audio, py::cast(outputFile)
+                audio, outputFile
             );
 
             std::cout << "C++ voiceover test completed!\n";

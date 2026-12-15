@@ -1,38 +1,32 @@
 # System Design
 
-## Architecture
+## Architecture (proposed)
 
-The application uses a modular structure that separates the user interface from the voiceover generation engine. The architecture follows a C4-inspired approach to represent system components, boundaries, dependencies and relationships.
+A local browser UI and a separate Python generation engine. Current implementation: `test_voiceover.py` with `VoiceoverGenerator`.
 
-## Components
-
-- `app.py` - User interface and input validation.
-- `voiceover.py` - Voiceover generation and audio processing.
-- Kokoro - Text-to-speech generation.
-- PyTorch - Local model execution.
-- Gradio - Application interface.
+| Component | Responsibility |
+|---|---|
+| `app.py` (planned) | Gradio UI and input validation |
+| `voiceover.py` (planned) | Generation engine and audio processing |
+| Kokoro-82M | Text-to-speech |
+| PyTorch | CPU inference |
+| NumPy | Concatenate audio chunks |
+| SoundFile | WAV output |
 
 ## Workflow
 
-1. Enter a script.
-2. Select a voice and narration speed.
-3. Generate audio locally.
-4. Preview and download the audio.
+Enter text → select voice and speed → generate locally → preview → download WAV.
 
-## Design Diagrams
+## Decisions
 
-- System architecture diagram [DONE]
-- UML class diagram []
-- Activity diagram []
-- User interface wireframe []
+- CPU inference: no dedicated GPU required.
+- Local execution: no paid inference service.
+- Separate UI from generation logic so the engine can be used independently.
 
-## Design Decisions
+## Diagrams
 
-- Use CPU processing to avoid requiring a dedicated GPU.
-- Separate application logic from the user interface.
-- Run locally to avoid API and subscription costs.
+- [Initial architecture](diagrams/architecture.svg) ([editable source](diagrams/architecture.drawio)): C4-inspired draft; revision planned.
+- C4 context, container and component diagrams: planned.
+- Activity diagram, class diagram (if useful) and UI wireframe: planned.
 
-## Design Tools
-
-- Draw\.io - System design and UML diagrams.
-- Figma - User interface design.
+Draw.io for architecture and UML; Figma for UI design.

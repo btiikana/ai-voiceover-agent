@@ -1,53 +1,29 @@
 # Development Log
 
-## December 11, 2026
+## 2026-12-11
 
-### Project Initiation
+- Created the repository, README and local VS Code workspace.
+- Replaced Python 3.15 with 3.12 for Kokoro compatibility.
+- Created `.venv`; installed CPU PyTorch, Kokoro, SoundFile, NumPy, Gradio and eSpeak NG. Dependency checks and imports passed.
+- Resolved PowerShell activation restrictions using a process-scoped execution policy.
+- Implemented `VoiceoverGenerator` and generated the first WAV sample. Committed the prototype and sample.
+- Created setup, requirements, design and development-log documents.
+- Drafted a C4-inspired architecture in Draw.io; saved the editable file and SVG export.
 
-- Created GitHub repository.
-- Initialized README.
-- Cloned repository to my local machine using VS Code.
+## 2026-12 — Linux migration
 
-### Environment Setup
+Windows Smart App Control blocked the unsigned experimental C++ executable. Moved native C++ development to Ubuntu 24.04 LTS on WSL 2 without disabling Smart App Control.
 
-- Checked Python and pip versions.
-- Installed Python 3.12 for Kokoro compatibility.
-- Created and activated a virtual environment.
-- Installed PyTorch, Kokoro, SoundFile, Gradio and eSpeak NG.
-- Verified dependencies and imports.
+- Configured GCC, Clang, CMake, Ninja, Make, GDB, VS Code WSL integration, Git and Ed25519 SSH authentication.
+- Cloned the repository into the Linux filesystem; set up Python 3.12, CPU PyTorch, Kokoro, eSpeak NG, audio dependencies and pybind11.
+- Dependency checks and imports passed. Generated audio using Python and the Linux C++ wrapper.
+- Seeded Python/C++ outputs matched across all 86,400 samples (24 kHz, 3.6 s) in one Linux comparison.
 
-### Issues Encountered
+See [setup](setup.md) for environment details. Experimental code and results remain on `experiment/cpp-interop` (draft PR #1).
 
-- Python 3.15 compatibility with Kokoro.
-- PowerShell restricted script execution. Resolved by temporarily changing the execution policy.
+## 2026-12-14 — Documentation
 
-### Voiceover Generation
+- Completed the initial [requirements specification](requirements.md) and merged it into `main`.
+- Paused further testing to review architecture and SDLC documentation.
 
-- Created a Python program to test Kokoro.
-- Reorganized the code into a reusable class.
-- Successfully generated and listened to my first local AI voiceover.
-
-### Version Control
-
-- Staged the Python test file and generated audio.
-- Verified staged files.
-- Committed and pushed the first working implementation and its audio result to GitHub.
-
-### Documentation
-
-- Created the development log and environment setup guide.
-- Defined functional and non-functional requirements.
-- Documented the proposed system design.
-- Established a directory for design diagrams.
-
-### System Architecture
-
-- Learned about the C4 architectural model.
-- Designed the component architecture using Draw.io.
-- Identified system boundaries, components, dependencies and relationships.
-- Learned how Kokoro, PyTorch, NumPy and Gradio work together.
-- Saved the editable architecture diagram and exported it as SVG.
-
-### Next Step
-
-Design the UML class diagram.
+Next: revise the C4 diagrams. Pending experiment work: CLI regression tests, Linux benchmarks and profiling.

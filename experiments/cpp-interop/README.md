@@ -1,30 +1,16 @@
-# C++–Python Interoperability Experiment
+# C++/Python Interoperability Experiment
 
-## Objective
-
-Investigate whether embedding Python in a C++ application can improve the execution time of AI voiceover generation while preserving the correctness of its output.
-
-## Technologies
-
-- C++17
-- Python 3.12.10
-- MSVC x64
-- CMake 3.26.4
-- pybind11 3.1.0
-- Kokoro-82M
-- PyTorch
-- NumPy
-- SoundFile
+Test whether embedding Python in C++ reduces end-to-end voiceover generation time without changing the output.
 
 ## Implementation
 
-The C++ application embeds a Python interpreter using pybind11 and accesses the existing Python VoiceoverGenerator class. The underlying voiceover generation and audio processing operations remain unchanged.
+C++17 and pybind11 embed Python and call the existing `VoiceoverGenerator`. Inference and audio processing remain in Python libraries; no native computation was substituted.
 
-## Performance Benchmark
+## Windows benchmark
 
-Five execution trials were conducted for each implementation using identical text, voice, narration speed and software dependencies. The execution order was alternated between trials.
+Python 3.12.10, MSVC x64, CMake 3.26.4, pybind11 3.1.0, Kokoro-82M, PyTorch, NumPy and SoundFile.
 
-Execution time was measured using the PowerShell Stopwatch class.
+Five trials per implementation, alternating execution order. Same script, voice, speed and dependencies. PowerShell Stopwatch measured entire process time, including initialization and output.
 
 | Trial | Python (s) | C++ (s) |
 |---|---:|---:|
@@ -35,65 +21,57 @@ Execution time was measured using the PowerShell Stopwatch class.
 | 5 | 13.5553512 | 13.7599645 |
 | Median | 13.8579385 | 13.9482045 |
 
-The C++ implementation recorded a median execution time approximately 0.65% higher than the original Python implementation.
+C++ median runtime was 0.65% higher. No speedup demonstrated.
 
-## Correctness Verification
+## Windows correctness
 
-The initial binary comparison revealed differences between the generated audio files. Numerical comparison confirmed that both files had identical sample rates, sample counts and durations but contained different waveform samples.
+Initial audio comparisons showed different waveform samples despite matching length and sample rate. Two Python runs also differed. Set `torch.manual_seed(42)` before generation in both implementations to control random variation.
 
-To determine whether these differences were introduced by C++ interoperability, two independent Python executions were compared. Both executions also produced different waveform samples.
-
-A controlled experiment was then conducted by setting PyTorch's random seed to 42 before voiceover generation in both implementations.
-
-| Metric | Python vs. C++ | Python vs. Python | Controlled Seed |
+| Metric | Python vs. C++ | Python vs. Python | Seed 42 |
 |---|---:|---:|---:|
-| Sample rate | 24,000 | 24,000 | 24,000 |
-| Sample count | 86,400 | 86,400 | 86,400 |
+| Sample rate (Hz) | 24000 | 24000 | 24000 |
+| Samples | 86400 | 86400 | 86400 |
 | Duration (s) | 3.6 | 3.6 | 3.6 |
-| Maximum difference | 0.106049 | 0.095215 | 0.0 |
-| Mean absolute difference | 0.002097 | 0.002108 | 0.0 |
-| RMSE | 0.004354 | 0.004674 | 0.0 |
-| Different samples | 66,723 | 66,825 | 0 |
+| Maximum difference | 0.106049 | 0.095215 | 0 |
+| Mean absolute difference | 0.002097 | 0.002108 | 0 |
+| RMSE | 0.004354 | 0.004674 | 0 |
+| Different samples | 66723 | 66825 | 0 |
 
-The controlled experiment produced identical decoded audio samples across both implementations.
+Decoded samples matched exactly in the seeded comparison.
 
-## Findings
+## Linux port
 
-C++–Python interoperability was successfully established.
+Windows Smart App Control blocked the recompiled unsigned executable. Ported to Ubuntu 24.04 on WSL 2; kept Smart App Control enabled.
 
-Embedding Python in C++ did not demonstrate a performance improvement because the underlying computational operations remained unchanged.
+See [setup](../../docs/setup.md) for dependencies. From the repository root with `.venv` active:
 
-Waveform variation occurred independently of C++ interoperability. Controlling PyTorch's random seed eliminated the observed differences under the tested conditions.
+```bash
+python -m pip install pybind11==3.1.0
+cmake -S experiments/cpp-interop -B build/cpp-interop -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++ \
+  -DPython_EXECUTABLE="$PWD/.venv/bin/python" \
+  -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
+cmake --build build/cpp-interop
+python test_voiceover_seeded.py
+./build/cpp-interop/cpp_interop "$PWD/.venv/bin/python" test_voiceover_cpp_seeded.wav 42
+python experiments/cpp-interop/compare_audio.py test_voiceover_seeded.wav test_voiceover_cpp_seeded.wav
+```
+
+Verified on Linux: both programs generated mono 24 kHz audio, 86,400 samples, 3.6 s. One seeded comparison had zero unequal samples, zero maximum and mean absolute difference, and zero RMSE. Cross-platform equality was not tested.
 
 ## Limitations
 
-- Limited number of benchmark trials.
-- Single input script, voice and narration speed.
-- Model initialization included in execution time.
-- Individual computational operations were not profiled.
-- Peak memory consumption was not measured.
-- Potential network and runtime variability.
-- Controlled numerical equivalence was verified using a single random seed.
+Five Windows trials, one script/voice/speed, one controlled seed per platform. End-to-end timing includes model loading; network and runtime variability may affect results. No per-operation profiling or peak memory measurements. No Linux timing baseline yet.
 
-## Future Investigation
+## Checkpoint
 
-Conduct computational profiling to identify performance bottlenecks before introducing native C++ implementations or algorithmic optimizations.
+- Audio comparison utility: regression tests passed.
+- Linux build and seeded comparison: passed.
+- Pending: default arguments, custom filename, missing argument and invalid seed regression tests; seeded Python CLI refactor; Linux benchmarks and profiling.
 
-Any proposed optimization must be evaluated against the original implementation for both correctness and performance.
+Testing paused for project design documentation. Profile before selecting native C++ or algorithmic optimizations; compare correctness and performance against the baseline.
 
-## Experimental Data
+## Data
 
-- [Performance benchmark results](benchmark-results.csv)
-- [Correctness verification results](correctness-results.csv)
-
-## Development Status
-
-The command-line refactoring of the audio comparison
-program passed regression testing.
-
-The refactored C++ executable could not complete
-regression testing because Windows Smart App Control
-blocked its execution.
-
-Further development will continue in Ubuntu using WSL 2.
-A separate Linux performance baseline will be established.
+- [Windows benchmark results](benchmark-results.csv)
+- [Windows correctness results](correctness-results.csv)

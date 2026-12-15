@@ -1,20 +1,53 @@
 # AI Voiceover Agent
 
+A local text-to-speech application built with Python and Kokoro-82M.
+
 ## Overview
 
-A personal side project to build and test an AI-powered voiceover application that runs locally.
+This project explores developing a voiceover application that generates narration locally without relying on paid APIs or subscriptions.
 
-## Motivation
+The current implementation is a working Python prototype that generates speech from text and exports the resulting audio as a WAV file.
 
-I wanted to see if I could create my own AI voiceover tool without having to pay for subscriptions or API services.
+## Implementation
 
-## Objectives
+The prototype uses:
 
-- Generate voiceovers locally.
-- Select different voices and adjust narration speed.
-- Preview and export audio.
-- Test the quality and reliability of free AI models.
+- **Python** for application logic.
+- **Kokoro-82M** for text-to-speech generation.
+- **PyTorch** for CPU-based model inference.
+- **NumPy** for audio data processing.
+- **SoundFile** for WAV export.
 
-  ## Status
+The `VoiceoverGenerator` class handles pipeline initialization, audio generation, and file output.
 
-  Under development.
+The current implementation also supports specifying a voice and adjusting narration speed through Python parameters.
+
+## Running the Prototype
+
+The development environment uses Python 3.12, with Kokoro, PyTorch, NumPy, SoundFile, and eSpeak NG installed.
+
+After configuring the environment, run:
+
+```bash
+python test_voiceover.py
+```
+
+This executes the predefined text-to-speech example and saves the generated audio to `test_voiceover.wav`.
+
+The repository also includes an example WAV output.
+
+## Development Status
+
+**Under development**
+
+The Python text-to-speech prototype has been implemented and tested successfully.
+
+The current script supports voice and speed configuration through code. A graphical interface for entering text, selecting voices, adjusting speed, previewing audio, and exporting generated files remains planned.
+
+C++/Python interoperability and inference optimization are being investigated separately in experimental development branches. These experiments are not yet part of the main implementation.
+
+## Documentation
+
+The `docs/` directory contains supporting materials covering project design, development decisions, environment setup, and implementation progress.
+
+The repository documents the engineering process as the application develops.

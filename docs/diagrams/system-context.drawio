@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="eDR54hp8pPeU5VAuUQD7">
+    <mxGraphModel dx="2311" dy="1466" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pX4wJrbe5VaAZ_NNGLZ8-43" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="80" width="810" x="20" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="pX4wJrbe5VaAZ_NNGLZ8-65" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b style=&quot;&quot;&gt;AI Voiceover Agent - System Context&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="610" x="30.000000000000014" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="pX4wJrbe5VaAZ_NNGLZ8-66" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 17px;&quot;&gt;C4 Level 1 | Proposed Architecture v1.0&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="330" x="30" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=1.5;arcSize=18;fontSize=13;fillColor=light-dark(#FFFFFF,#1D1F21);strokeColor=light-dark(#E5E5E5,#777B80);" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;Hugging Face Hub&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;[External Software System]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;Provides model weights and voice assets&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="158.38" width="425.5" x="205.5" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-10" edge="1" parent="1" source="Y6S9Mhx4dt6FEpzKhreF-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="Y6S9Mhx4dt6FEpzKhreF-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=2.5;arcSize=18;fontSize=13;fillColor=light-dark(#FFFFFF,#333639);strokeColor=light-dark(#E5E5E5,#E5E5E5);" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;&lt;b style=&quot;&quot;&gt;AI Voiceover Agent&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;[Software Sytem]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;Generates speech locally from text&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="158.38" width="418.5" x="209" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-9" edge="1" parent="1" source="Y6S9Mhx4dt6FEpzKhreF-8" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="Y6S9Mhx4dt6FEpzKhreF-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;arcSize=18;fontSize=13;fillColor=light-dark(#FFFFFF,#212326);roundedPerimeter=1;strokeColor=light-dark(#000000,#85898D);" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;&lt;b style=&quot;&quot;&gt;User&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;[Person]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Creates and customizes voicers&lt;/div&gt;" vertex="1">
+          <mxGeometry height="148.38" width="405" x="215.75" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=1.5;arcSize=18;fontSize=13;fillColor=light-dark(#FFFFFF,#212326);roundedPerimeter=1;strokeColor=light-dark(#000000,#85898D);" value="" vertex="1">
+          <mxGeometry height="25" width="40" x="40" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;b&gt;Legend&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="40" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Person&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="90" y="1037.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=2.5;arcSize=18;fontSize=13;fillColor=light-dark(#FFFFFF,#333639);strokeColor=light-dark(#E5E5E5,#E5E5E5);" value="" vertex="1">
+          <mxGeometry height="25" width="40" x="205.5" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;System in scope&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="120" x="260" y="1037.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=1.5;arcSize=18;fontSize=13;fillColor=light-dark(#FFFFFF,#1D1F21);strokeColor=light-dark(#E5E5E5,#777B80);" value="" vertex="1">
+          <mxGeometry height="30" width="40" x="420" y="1035" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;External System&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="120" x="470" y="1037.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-19" edge="1" parent="1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=0.802;entryY=0.672;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.79;exitY=0.625;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="1050" as="sourcePoint" />
+            <mxPoint x="668.7200000000001" y="1050.01" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Y6S9Mhx4dt6FEpzKhreF-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Directed relationship&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="670" y="1035" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
